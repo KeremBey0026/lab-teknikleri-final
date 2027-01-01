@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧪 Laboratuvar Teknikleri Final — Klasik Deneme, Soru Bankası, Kartlar & 9 PDF Özeti</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #131a2a;
+      --panel-2: #1b2438;
+      --border: #26324d;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #131d35 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(129,140,248,0.22));
+      border: 1px solid rgba(56,189,248,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn:hover { color: var(--text); }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101f;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 20px auto 0;
+      padding: 0 18px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-val { font-size: 1.06rem; font-weight: 800; }
+
+    .panel-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .chip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover { border-color: var(--accent); color: var(--text); }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip.final-chip.active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .chip.vize-chip.active {
+      background: rgba(129, 140, 248, 0.18);
+      border-color: var(--accent-2);
+      color: #c7d2fe;
+    }
+
+    .chip.hard-chip.active {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--red);
+      color: #fca5a5;
+    }
+
+    .btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      color: #06101f;
+      font-weight: 700;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-green {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+    .btn-green.selected, .btn-green:hover {
+      background: rgba(34, 197, 94, 0.28);
+      border-color: var(--green);
+      color: #dcfce7;
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+    .btn-amber.selected, .btn-amber:hover {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: var(--amber);
+      color: #fef3c7;
+    }
+
+    .btn-red {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .btn-red.selected, .btn-red:hover {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-final {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-vize {
+      background: rgba(129, 140, 248, 0.16);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+    }
+
+    .badge-tag {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .badge-pts {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.32);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--panel-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    /* Classical question card */
+    .q-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.graded-full { border-color: rgba(34, 197, 94, 0.55); }
+    .q-card.graded-part { border-color: rgba(245, 158, 11, 0.55); }
+    .q-card.graded-miss { border-color: rgba(239, 68, 68, 0.55); }
+
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .q-num {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 12px;
+      line-height: 1.62;
+    }
+
+    .answer-area {
+      width: 100%;
+      min-height: 76px;
+      background: rgba(11, 15, 25, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      resize: vertical;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .answer-area:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .answer-area::placeholder { color: #64748b; }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .reveal-box {
+      margin-top: 14px;
+      padding: 16px;
+      background: rgba(11, 15, 25, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .rubric-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rubric-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(27, 36, 56, 0.55);
+      border: 1px solid rgba(38, 50, 77, 0.7);
+      cursor: pointer;
+      font-size: 0.89rem;
+      color: #e2e8f0;
+    }
+
+    .rubric-item input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--green);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .rubric-item.checked {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #dcfce7;
+    }
+
+    .model-answer {
+      background: rgba(19, 26, 42, 0.9);
+      border-left: 3px solid var(--accent-2);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    .tip-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #fde68a;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .grade-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Exam result card */
+    .result-banner {
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.14));
+      border: 1px solid rgba(56,189,248,0.35);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .score-big {
+      font-size: 2.1rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Search input */
+    .search-input {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      min-width: 220px;
+      flex: 1;
+      max-width: 340px;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+
+    /* Flashcards */
+    .flash-stage {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .flashcard {
+      background: linear-gradient(160deg, var(--panel) 0%, #162036 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      min-height: 290px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      user-select: none;
+    }
+
+    .flashcard:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .flashcard.flipped {
+      border-color: var(--green);
+      background: linear-gradient(160deg, #102428 0%, #131c2e 100%);
+    }
+
+    .flash-body {
+      text-align: center;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #f8fafc;
+      padding: 24px 8px;
+      line-height: 1.55;
+    }
+
+    .flashcard.flipped .flash-body {
+      color: #dcfce7;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .flash-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Summaries & Cheatsheet */
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .cheat-tile {
+      background: rgba(11, 15, 25, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .cheat-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .cheat-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .cheat-note {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .sum-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .sum-card.phase-final {
+      border-left: 4px solid var(--amber);
+    }
+
+    .sum-card.phase-vize {
+      border-left: 4px solid var(--accent-2);
+    }
+
+    .sum-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 8px 0 6px;
+      color: #f8fafc;
+    }
+
+    .sum-lead {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .formula-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .formula-pill {
+      background: rgba(56, 189, 248, 0.11);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .sum-sec {
+      margin-bottom: 13px;
+    }
+
+    .sum-sec h4 {
+      font-size: 0.94rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .sum-sec ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sum-sec li {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .hits-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+    }
+
+    .hits-box h5 {
+      font-size: 0.83rem;
+      color: #fcd34d;
+      margin-bottom: 6px;
+    }
+
+    .hits-box ul {
+      padding-left: 18px;
+      margin-bottom: 10px;
+    }
+
+    .hits-box li {
+      font-size: 0.85rem;
+      color: #fef3c7;
+      margin-bottom: 3px;
+    }
+
+    .hidden { display: none !important; }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--panel-2);
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      font-family: monospace;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { justify-content: center; }
+      .mode-btn { padding: 7px 9px; font-size: 0.79rem; }
+      .q-card { padding: 15px; }
+      .flash-body { font-size: 1.06rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🧪</div>
+        <div>
+          <h1>Laboratuvar Teknikleri Final (Klasik)</h1>
+          <span>9 PDF • Vize Sonrası Ağırlıklı Klasik Deneme, Soru Bankası & Konu Özeti</span>
+        </div>
+      </div>
+      <nav class="mode-tabs" role="tablist">
+        <button class="mode-btn active" data-tab="exam">✍️ Klasik Deneme</button>
+        <button class="mode-btn" data-tab="bank">📝 Soru Bankası</button>
+        <button class="mode-btn" data-tab="cards">🃏 Hızlı Kartlar</button>
+        <button class="mode-btn" data-tab="summary">📚 9 PDF Özeti</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top Stats Bar -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Toplam Klasik Soru</div>
+          <div class="stat-val" id="statTotalQ">—</div>
+        </div>
+        <span class="badge badge-final" id="statFinalRatio">—</span>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Hakim Oldukların</div>
+          <div class="stat-val" style="color:var(--green)" id="statKnown">0</div>
+        </div>
+        <span style="font-size:1.2rem">✅</span>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Tekrar Listesi</div>
+          <div class="stat-val" style="color:var(--amber)" id="statHard">0</div>
+        </div>
+        <span style="font-size:1.2rem">🔁</span>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Son Deneme Puanı</div>
+          <div class="stat-val" style="color:var(--accent)" id="statLastScore">—</div>
+        </div>
+        <span style="font-size:1.2rem">🎯</span>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: KLASİK DENEME ==================== -->
+    <section id="tab-exam">
+      <div class="panel-box">
+        <div class="toolbar" style="margin-bottom:10px">
+          <div>
+            <div style="font-weight:800;font-size:1.05rem">✍️ 10 Soruluk Klasik Final Denemesi (100 Puan)</div>
+            <div style="font-size:0.83rem;color:var(--muted)">
+              Vize sonrası (Lab T5, T6, T7, Spektrofotometre, Kromatografi) yoğunluklu gerçekçi klasik sınav. Cevabını yaz veya zihninden kur, sonra puan kriterlerinden kendini puanla.
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <span class="badge badge-tag" id="examTimerBadge">⏱️ 00:00</span>
+            <button class="btn" id="btnToggleAllKeys">👁️ Tüm Cevapları Aç</button>
+            <button class="btn btn-primary" id="btnNewExam">🎲 Yeni Deneme Oluştur</button>
+          </div>
+        </div>
+
+        <div class="filters" style="margin-bottom:12px">
+          <span style="font-size:0.8rem;color:var(--muted);margin-right:4px">Ağırlık:</span>
+          <button class="chip final-chip active" data-mix="80">🔥 %80 Final + %20 Vize (8+2)</button>
+          <button class="chip final-chip" data-mix="100">🎯 %100 Sadece Vize Sonrası (10)</button>
+          <button class="chip vize-chip" data-mix="70">📘 %70 Final + %30 Vize (7+3)</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted)">
+          <span id="examProgressText">Değerlendirilen: 0 / 10 soru</span>
+          <span id="examScoreLive" style="color:var(--accent);font-weight:700">Anlık Puan: 0 / 100</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="examProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="examList"></div>
+
+      <div class="result-banner" id="examSummaryBanner">
+        <div>
+          <div style="font-size:0.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em">Deneme Özeti</div>
+          <div class="score-big" id="examFinalScore">0 / 100</div>
+          <div style="font-size:0.88rem;color:#cbd5e1" id="examFinalBreakdown">Soruların cevap anahtarını açıp puan kriterlerini işaretledikçe puanın otomatik hesaplanır.</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-amber" id="btnPracticeHardFromExam">🔁 Zorlandıklarıma Geç</button>
+          <button class="btn btn-primary" id="btnNewExamBottom">🎲 Yeni 10 Soru Getir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SORU BANKASI ==================== -->
+    <section id="tab-bank" class="hidden">
+      <div class="panel-box">
+        <div class="toolbar">
+          <div class="filters" id="bankPhaseFilters">
+            <button class="chip active" data-bank-filter="all">Tümü</button>
+            <button class="chip final-chip" data-bank-filter="final">🔥 Vize Sonrası (Final)</button>
+            <button class="chip vize-chip" data-bank-filter="vize">📘 Vize Konuları</button>
+            <button class="chip hard-chip" data-bank-filter="hard">🔁 Zorlandıklarım</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;justify-content:flex-end">
+            <input type="text" class="search-input" id="bankSearch" placeholder="Ara: Rf, blank, santrifüj, otoklav..." />
+            <button class="btn" id="btnBankShuffle">🔀 Karıştır</button>
+            <button class="btn" id="btnBankModeToggle">📋 Liste Görünümü</button>
+          </div>
+        </div>
+
+        <div class="filters" id="bankPdfFilters"></div>
+      </div>
+
+      <!-- Focus (single card) view -->
+      <div id="bankFocusWrap">
+        <div class="toolbar" style="margin-bottom:10px">
+          <div style="font-size:0.86rem;color:var(--muted)" id="bankCounter">Soru 1 / 72</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="btnBankPrev">← Önceki</button>
+            <button class="btn btn-primary" id="btnBankNext">Sonraki →</button>
+          </div>
+        </div>
+        <div id="bankFocusCard"></div>
+      </div>
+
+      <!-- List view -->
+      <div id="bankListWrap" class="hidden"></div>
+    </section>
+
+    <!-- ==================== TAB 3: HIZLI KARTLAR ==================== -->
+    <section id="tab-cards" class="hidden">
+      <div class="panel-box">
+        <div class="toolbar" style="margin-bottom:10px">
+          <div class="filters" id="cardPhaseFilters">
+            <button class="chip active" data-card-filter="all">Tümü</button>
+            <button class="chip final-chip" data-card-filter="final">🔥 Vize Sonrası</button>
+            <button class="chip vize-chip" data-card-filter="vize">📘 Vize</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn" id="btnCardShuffle">🔀 Kartları Karıştır</button>
+          </div>
+        </div>
+        <div class="filters" id="cardPdfFilters"></div>
+      </div>
+
+      <div class="flash-stage">
+        <div class="toolbar" style="margin-bottom:10px">
+          <span style="font-size:0.86rem;color:var(--muted)" id="cardCounter">Kart 1 / 48</span>
+          <span style="font-size:0.78rem;color:var(--muted)">
+            Kısayollar: <span class="kbd">Space</span> çevir • <span class="kbd">←</span> <span class="kbd">→</span> geç
+          </span>
+        </div>
+
+        <div class="flashcard" id="flashcard" tabindex="0">
+          <div class="q-meta" id="flashMeta"></div>
+          <div class="flash-body" id="flashBody">Kart yükleniyor...</div>
+          <div class="flash-foot">
+            <span id="flashSideLabel">❓ SORU — Cevabı görmek için tıkla</span>
+            <span id="flashHint">Space</span>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn" id="btnCardPrev">← Önceki</button>
+          <button class="btn btn-primary" id="btnCardFlip">🔄 Kartı Çevir</button>
+          <button class="btn" id="btnCardNext">Sonraki →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 9 PDF KONU ÖZETİ ==================== -->
+    <section id="tab-summary" class="hidden">
+      <div class="panel-box">
+        <div class="toolbar" style="margin-bottom:4px">
+          <div>
+            <div style="font-weight:800;font-size:1.05rem">🔥 Sınav Öncesi Ezberlenecek Kritik Sayılar & Formüller</div>
+            <div style="font-size:0.82rem;color:var(--muted)">Tüm 9 PDF'ten klasik sınavda tam puan getiren kesin değerler ve eşitlikler</div>
+          </div>
+          <button class="btn" id="btnToggleCheat">Gizle / Göster</button>
+        </div>
+        <div class="cheat-grid" id="cheatGrid"></div>
+      </div>
+
+      <div class="panel-box">
+        <div class="toolbar" style="margin-bottom:10px">
+          <div class="filters" id="sumPhaseFilters">
+            <button class="chip active" data-sum-filter="all">Tüm PDF'ler (9)</button>
+            <button class="chip final-chip" data-sum-filter="final">🔥 Vize Sonrası (5 PDF)</button>
+            <button class="chip vize-chip" data-sum-filter="vize">📘 Vize Konuları (4 PDF)</button>
+          </div>
+        </div>
+        <div class="filters" id="sumPdfFilters"></div>
+      </div>
+
+      <div class="summary-grid" id="summaryGrid"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.LABT_DATA;
+      const STORAGE_KEY = 'labt_final_v1';
+
+      const pdfMap = {};
+      DATA.PDFS.forEach(p => { pdfMap[p.id] = p; });
+
+      // Persisted state
+      let saved = { known: {}, hard: {}, lastScore: null };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = Object.assign(saved, JSON.parse(raw));
+      } catch (_) {}
+
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+        updateTopStats();
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function escHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      // ==================== TOP STATS ====================
+      function updateTopStats() {
+        const total = DATA.QUESTIONS.length;
+        const finalCount = DATA.QUESTIONS.filter(q => q.phase === 'final').length;
+        const pct = Math.round((finalCount / total) * 100);
+        document.getElementById('statTotalQ').textContent = total + ' soru';
+        document.getElementById('statFinalRatio').textContent = '🔥 %' + pct + ' Vize Sonrası';
+        document.getElementById('statKnown').textContent = Object.keys(saved.known).length;
+        document.getElementById('statHard').textContent = Object.keys(saved.hard).length;
+        document.getElementById('statLastScore').textContent =
+          saved.lastScore === null ? '—' : saved.lastScore + ' / 100';
+      }
+
+      // ==================== NAVIGATION TABS ====================
+      let activeTab = 'exam';
+      const tabBtns = document.querySelectorAll('.mode-btn');
+      function switchTab(tab) {
+        activeTab = tab;
+        tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        ['exam', 'bank', 'cards', 'summary'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        });
+      }
+      tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+      // ==================== TAB 1: KLASİK DENEME ====================
+      let examMix = 80; // 80 => 8 final + 2 vize; 100 => 10 final; 70 => 7 final + 3 vize
+      let examQuestions = [];
+      let examState = {}; // id -> { text, revealed, checks: {idx:bool}, grade: null | 10 | 5 | 0 }
+      let examSeconds = 0;
+      let examTimerHandle = null;
+      let allKeysShown = false;
+
+      function startTimer() {
+        if (examTimerHandle) clearInterval(examTimerHandle);
+        examSeconds = 0;
+        renderTimer();
+        examTimerHandle = setInterval(() => {
+          examSeconds++;
+          renderTimer();
+        }, 1000);
+      }
+
+      function renderTimer() {
+        const m = String(Math.floor(examSeconds / 60)).padStart(2, '0');
+        const s = String(examSeconds % 60).padStart(2, '0');
+        document.getElementById('examTimerBadge').textContent = '⏱️ ' + m + ':' + s;
+      }
+
+      function buildExam() {
+        const finalPool = DATA.QUESTIONS.filter(q => q.phase === 'final');
+        const vizePool = DATA.QUESTIONS.filter(q => q.phase === 'vize');
+        const finalCount = examMix === 100 ? 10 : examMix === 70 ? 7 : 8;
+        const vizeCount = 10 - finalCount;
+
+        // Pick balanced across the 5 final PDFs first so every post-midterm topic appears!
+        const finalPdfs = ['t5', 't6', 't7', 'spek', 'krom'];
+        const chosenFinal = [];
+        const usedIds = new Set();
+
+        finalPdfs.forEach(pid => {
+          const pool = shuffle(finalPool.filter(q => q.pdf === pid));
+          if (pool.length && chosenFinal.length < finalCount) {
+            chosenFinal.push(pool[0]);
+            usedIds.add(pool[0].id);
+          }
+        });
+
+        const restFinal = shuffle(finalPool.filter(q => !usedIds.has(q.id)));
+        while (chosenFinal.length < finalCount && restFinal.length) {
+          chosenFinal.push(restFinal.shift());
+        }
+
+        // Pick vize questions from distinct PDFs when possible
+        const vizePdfs = shuffle(['t1', 't2', 't3', 't4']);
+        const chosenVize = [];
+        vizePdfs.forEach(pid => {
+          const pool = shuffle(vizePool.filter(q => q.pdf === pid));
+          if (pool.length && chosenVize.length < vizeCount) {
+            chosenVize.push(pool[0]);
+          }
+        });
+
+        examQuestions = shuffle(chosenFinal).concat(shuffle(chosenVize));
+        examState = {};
+        examQuestions.forEach(q => {
+          examState[q.id] = { text: '', revealed: false, checks: {}, grade: null };
+        });
+        allKeysShown = false;
+        document.getElementById('btnToggleAllKeys').textContent = '👁️ Tüm Cevapları Aç';
+        startTimer();
+        renderExam();
+      }
+
+      function computeExamScore() {
+        let graded = 0;
+        let totalPts = 0;
+        let finalPts = 0, finalMax = 0;
+        let vizePts = 0, vizeMax = 0;
+
+        examQuestions.forEach(q => {
+          const st = examState[q.id];
+          if (q.phase === 'final') finalMax += 10;
+          else vizeMax += 10;
+
+          if (st.grade !== null) {
+            graded++;
+            totalPts += st.grade;
+            if (q.phase === 'final') finalPts += st.grade;
+            else vizePts += st.grade;
+          }
+        });
+
+        document.getElementById('examProgressText').textContent =
+          'Değerlendirilen: ' + graded + ' / ' + examQuestions.length + ' soru';
+        document.getElementById('examScoreLive').textContent =
+          'Anlık Puan: ' + totalPts + ' / 100';
+        document.getElementById('examProgressFill').style.width =
+          Math.round((graded / examQuestions.length) * 100) + '%';
+
+        document.getElementById('examFinalScore').textContent = totalPts + ' / 100';
+
+        let letter = '';
+        if (graded === examQuestions.length) {
+          saved.lastScore = totalPts;
+          persist();
+          if (totalPts >= 90) letter = ' (AA — Müthiş!)';
+          else if (totalPts >= 80) letter = ' (BA — Çok İyi)';
+          else if (totalPts >= 70) letter = ' (BB — İyi)';
+          else if (totalPts >= 60) letter = ' (CB — Geçer)';
+          else if (totalPts >= 50) letter = ' (CC — Sınırda)';
+          else letter = ' (Tekrar Gerekli)';
+        }
+
+        const parts = ['Vize Sonrası: ' + finalPts + '/' + finalMax];
+        if (vizeMax > 0) parts.push('Vize: ' + vizePts + '/' + vizeMax);
+        document.getElementById('examFinalBreakdown').textContent =
+          graded === 0
+            ? 'Soruların cevap anahtarını açıp puan kriterlerini işaretledikçe puanın otomatik hesaplanır.'
+            : parts.join(' • ') + letter;
+      }
+
+      function renderQuestionCard(q, idx, ctx) {
+        // ctx: 'exam' | 'bank-focus' | 'bank-list'
+        const isExam = ctx === 'exam';
+        const st = isExam ? examState[q.id] : (bankDrafts[q.id] || { text: '', revealed: false, checks: {} });
+        const pdf = pdfMap[q.id.split('-')[0]] || pdfMap[q.pdf];
+        const phaseBadge = q.phase === 'final'
+          ? '<span class="badge badge-final">🔥 Vize Sonrası</span>'
+          : '<span class="badge badge-vize">📘 Vize</span>';
+
+        let cardClass = 'q-card';
+        if (isExam && st.grade === 10) cardClass += ' graded-full';
+        else if (isExam && st.grade === 5) cardClass += ' graded-part';
+        else if (isExam && st.grade === 0) cardClass += ' graded-miss';
+
+        const checkedCount = Object.values(st.checks || {}).filter(Boolean).length;
+
+        const rubricHtml = q.keyPoints.map((kp, i) => {
+          const isChk = !!(st.checks && st.checks[i]);
+          return `
+            <label class="rubric-item ${isChk ? 'checked' : ''}" data-qid="${q.id}" data-kidx="${i}" data-ctx="${ctx}">
+              <input type="checkbox" ${isChk ? 'checked' : ''} data-qid="${q.id}" data-kidx="${i}" data-ctx="${ctx}" />
+              <span>${escHtml(kp)}</span>
+            </label>
+          `;
+        }).join('');
+
+        const gradeControls = isExam
+          ? `
+            <div class="grade-row">
+              <span style="font-size:0.8rem;color:var(--muted);margin-right:4px">Kendini Puanla:</span>
+              <button class="btn btn-green ${st.grade === 10 ? 'selected' : ''}" data-action="grade" data-qid="${q.id}" data-val="10">✅ Tam (10 Puan)</button>
+              <button class="btn btn-amber ${st.grade === 5 ? 'selected' : ''}" data-action="grade" data-qid="${q.id}" data-val="5">🟡 Kısmi (5 Puan)</button>
+              <button class="btn btn-red ${st.grade === 0 ? 'selected' : ''}" data-action="grade" data-qid="${q.id}" data-val="0">🔁 Tekrar Et (0)</button>
+            </div>
+          `
+          : `
+            <div class="grade-row">
+              <span style="font-size:0.8rem;color:var(--muted);margin-right:4px">Durumun:</span>
+              <button class="btn btn-green ${saved.known[q.id] ? 'selected' : ''}" data-action="mark-known" data-qid="${q.id}">✅ Biliyorum</button>
+              <button class="btn btn-red ${saved.hard[q.id] ? 'selected' : ''}" data-action="mark-hard" data-qid="${q.id}">🔁 Zorlandım (Tekrar Listesine Ekle)</button>
+            </div>
+          `;
+
+        return `
+          <article class="${cardClass}" data-card-id="${q.id}">
+            <div class="q-head">
+              <div class="q-meta">
+                <span class="q-num">Soru ${idx + 1}</span>
+                ${phaseBadge}
+                <span class="badge badge-tag">${escHtml(q.tag)}</span>
+                ${isExam ? '<span class="badge badge-pts">10 Puan</span>' : `<span class="badge badge-pts">${q.points} Puanlık</span>`}
+              </div>
+              <span style="font-size:0.76rem;color:var(--muted)">${escHtml(pdf ? pdf.code : '')}</span>
+            </div>
+
+            <div class="q-text">${escHtml(q.q)}</div>
+
+            <textarea class="answer-area" data-action="draft" data-qid="${q.id}" data-ctx="${ctx}" placeholder="İstersen cevabını buraya kısa maddelerle taslak yaz, sonra cevap anahtarını açıp puan kriterleriyle karşılaştır...">${escHtml(st.text || '')}</textarea>
+
+            <div class="q-actions">
+              <button class="btn btn-primary" data-action="toggle-key" data-qid="${q.id}" data-ctx="${ctx}">
+                ${st.revealed ? '🙈 Cevap Anahtarını Gizle' : '👁️ Cevap Anahtarı & Puan Kriterlerini Göster'}
+              </button>
+              ${!isExam && saved.known[q.id] ? '<span class="badge badge-pts">✅ Hakim</span>' : ''}
+              ${!isExam && saved.hard[q.id] ? '<span class="badge badge-final">🔁 Tekrar Listesinde</span>' : ''}
+              ${isExam && st.grade !== null ? `<span class="badge badge-pts">Verilen Puan: ${st.grade} / 10</span>` : ''}
+            </div>
+
+            ${st.revealed ? `
+              <div class="reveal-box">
+                <div class="rubric-title">
+                  <span>📋 Hocanın Puan Kriterleri (Bildiklerini İşaretle)</span>
+                  <span style="color:var(--muted);font-weight:600">${checkedCount} / ${q.keyPoints.length} kriter</span>
+                </div>
+                <div class="rubric-list">${rubricHtml}</div>
+
+                <div class="rubric-title" style="color:#c7d2fe;margin-top:4px">
+                  <span>✍️ Tam Sınav Cevabı (Model Cevap)</span>
+                </div>
+                <div class="model-answer">${escHtml(q.modelAnswer)}</div>
+
+                <div class="tip-box">💡 <strong>Sınav İpucu:</strong> ${escHtml(q.tip)}</div>
+
+                ${gradeControls}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }
+
+      function renderExam() {
+        const wrap = document.getElementById('examList');
+        wrap.innerHTML = examQuestions.map((q, i) => renderQuestionCard(q, i, 'exam')).join('');
+        computeExamScore();
+      }
+
+      document.querySelectorAll('[data-mix]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          examMix = Number(btn.dataset.mix);
+          document.querySelectorAll('[data-mix]').forEach(b => b.classList.toggle('active', b === btn));
+          buildExam();
+        });
+      });
+
+      document.getElementById('btnNewExam').addEventListener('click', buildExam);
+      document.getElementById('btnNewExamBottom').addEventListener('click', () => {
+        buildExam();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btnToggleAllKeys').addEventListener('click', () => {
+        allKeysShown = !allKeysShown;
+        examQuestions.forEach(q => { examState[q.id].revealed = allKeysShown; });
+        document.getElementById('btnToggleAllKeys').textContent =
+          allKeysShown ? '🙈 Tüm Cevapları Gizle' : '👁️ Tüm Cevapları Aç';
+        renderExam();
+      });
+
+      document.getElementById('btnPracticeHardFromExam').addEventListener('click', () => {
+        bankPhaseFilter = 'hard';
+        bankPdfFilter = 'all';
+        bankIdx = 0;
+        syncBankFilterUI();
+        renderBank();
+        switchTab('bank');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // ==================== TAB 2: SORU BANKASI ====================
+      let bankPhaseFilter = 'all';
+      let bankPdfFilter = 'all';
+      let bankSearchTerm = '';
+      let bankListMode = false;
+      let bankOrder = DATA.QUESTIONS.slice();
+      let bankIdx = 0;
+      const bankDrafts = {}; // id -> { text, revealed, checks }
+
+      function buildPdfChips(containerId, onSelect) {
+        const el = document.getElementById(containerId);
+        const allBtn = `<button class="chip active" data-pdf="all">Tüm PDF'ler</button>`;
+        const pdfBtns = DATA.PDFS.map(p => {
+          const cls = p.phase === 'final' ? 'final-chip' : 'vize-chip';
+          return `<button class="chip ${cls}" data-pdf="${p.id}">${escHtml(p.short)}</button>`;
+        }).join('');
+        el.innerHTML = allBtn + pdfBtns;
+        el.querySelectorAll('.chip').forEach(btn => {
+          btn.addEventListener('click', () => onSelect(btn.dataset.pdf));
+        });
+      }
+
+      function getFilteredBank() {
+        const q = bankSearchTerm.trim().toLowerCase();
+        return bankOrder.filter(item => {
+          if (bankPhaseFilter === 'final' && item.phase !== 'final') return false;
+          if (bankPhaseFilter === 'vize' && item.phase !== 'vize') return false;
+          if (bankPhaseFilter === 'hard' && !saved.hard[item.id]) return false;
+          if (bankPdfFilter !== 'all' && item.pdf !== bankPdfFilter) return false;
+          if (q) {
+            const hay = (item.q + ' ' + item.tag + ' ' + item.modelAnswer + ' ' + item.tip).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function syncBankFilterUI() {
+        document.querySelectorAll('#bankPhaseFilters .chip').forEach(b => {
+          b.classList.toggle('active', b.dataset.bankFilter === bankPhaseFilter);
+        });
+        document.querySelectorAll('#bankPdfFilters .chip').forEach(b => {
+          b.classList.toggle('active', b.dataset.pdf === bankPdfFilter);
+        });
+      }
+
+      function renderBank() {
+        const list = getFilteredBank();
+        const focusWrap = document.getElementById('bankFocusWrap');
+        const listWrap = document.getElementById('bankListWrap');
+
+        if (!list.length) {
+          focusWrap.classList.remove('hidden');
+          listWrap.classList.add('hidden');
+          document.getElementById('bankCounter').textContent = '0 soru bulundu';
+          document.getElementById('bankFocusCard').innerHTML = `
+            <div class="panel-box" style="text-align:center;color:var(--muted);padding:36px">
+              Bu filtrede henüz soru yok. ${bankPhaseFilter === 'hard' ? 'Bir soruyu "Tekrar Et / Zorlandım" olarak işaretlediğinde burada birikir.' : 'Farklı bir PDF veya arama kelimesi deneyebilirsin.'}
+            </div>
+          `;
+          return;
+        }
+
+        if (bankIdx >= list.length) bankIdx = list.length - 1;
+        if (bankIdx < 0) bankIdx = 0;
+
+        if (bankListMode) {
+          focusWrap.classList.add('hidden');
+          listWrap.classList.remove('hidden');
+          listWrap.innerHTML = list.map((q, i) => renderQuestionCard(q, i, 'bank-list')).join('');
+        } else {
+          focusWrap.classList.remove('hidden');
+          listWrap.classList.add('hidden');
+          document.getElementById('bankCounter').textContent = `Soru ${bankIdx + 1} / ${list.length}`;
+          document.getElementById('btnBankPrev').disabled = bankIdx === 0;
+          document.getElementById('btnBankNext').disabled = bankIdx === list.length - 1;
+          document.getElementById('bankFocusCard').innerHTML = renderQuestionCard(list[bankIdx], bankIdx, 'bank-focus');
+        }
+      }
+
+      document.querySelectorAll('#bankPhaseFilters .chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bankPhaseFilter = btn.dataset.bankFilter;
+          bankIdx = 0;
+          syncBankFilterUI();
+          renderBank();
+        });
+      });
+
+      buildPdfChips('bankPdfFilters', pdfId => {
+        bankPdfFilter = pdfId;
+        bankIdx = 0;
+        syncBankFilterUI();
+        renderBank();
+      });
+
+      document.getElementById('bankSearch').addEventListener('input', e => {
+        bankSearchTerm = e.target.value;
+        bankIdx = 0;
+        renderBank();
+      });
+
+      document.getElementById('btnBankShuffle').addEventListener('click', () => {
+        bankOrder = shuffle(bankOrder);
+        bankIdx = 0;
+        renderBank();
+      });
+
+      document.getElementById('btnBankModeToggle').addEventListener('click', e => {
+        bankListMode = !bankListMode;
+        e.target.textContent = bankListMode ? '🎯 Tekli Odak Görünümü' : '📋 Liste Görünümü';
+        renderBank();
+      });
+
+      document.getElementById('btnBankPrev').addEventListener('click', () => {
+        if (bankIdx > 0) { bankIdx--; renderBank(); }
+      });
+
+      document.getElementById('btnBankNext').addEventListener('click', () => {
+        const list = getFilteredBank();
+        if (bankIdx < list.length - 1) { bankIdx++; renderBank(); }
+      });
+
+      // Delegated events for both Exam & Bank question cards
+      document.addEventListener('input', e => {
+        const t = e.target;
+        if (t.dataset && t.dataset.action === 'draft') {
+          const qid = t.dataset.qid;
+          if (t.dataset.ctx === 'exam' && examState[qid]) {
+            examState[qid].text = t.value;
+          } else {
+            if (!bankDrafts[qid]) bankDrafts[qid] = { text: '', revealed: false, checks: {} };
+            bankDrafts[qid].text = t.value;
+          }
+        }
+      });
+
+      document.addEventListener('change', e => {
+        const t = e.target;
+        if (t.type === 'checkbox' && t.dataset.qid && t.dataset.kidx !== undefined) {
+          const qid = t.dataset.qid;
+          const kidx = Number(t.dataset.kidx);
+          const ctx = t.dataset.ctx;
+          if (ctx === 'exam' && examState[qid]) {
+            examState[qid].checks[kidx] = t.checked;
+            // Auto-suggest grade based on checked ratio
+            const q = examQuestions.find(x => x.id === qid);
+            if (q) {
+              const cnt = Object.values(examState[qid].checks).filter(Boolean).length;
+              const ratio = cnt / q.keyPoints.length;
+              if (ratio >= 0.75) examState[qid].grade = 10;
+              else if (ratio > 0) examState[qid].grade = 5;
+              else examState[qid].grade = 0;
+              if (examState[qid].grade === 10) {
+                saved.known[qid] = true;
+                delete saved.hard[qid];
+              } else if (examState[qid].grade === 0) {
+                saved.hard[qid] = true;
+                delete saved.known[qid];
+              }
+              persist();
+            }
+            renderExam();
+          } else {
+            if (!bankDrafts[qid]) bankDrafts[qid] = { text: '', revealed: true, checks: {} };
+            bankDrafts[qid].checks[kidx] = t.checked;
+            renderBank();
+          }
+        }
+      });
+
+      document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const qid = btn.dataset.qid;
+        const ctx = btn.dataset.ctx;
+
+        if (action === 'toggle-key') {
+          if (ctx === 'exam' && examState[qid]) {
+            examState[qid].revealed = !examState[qid].revealed;
+            renderExam();
+          } else {
+            if (!bankDrafts[qid]) bankDrafts[qid] = { text: '', revealed: false, checks: {} };
+            bankDrafts[qid].revealed = !bankDrafts[qid].revealed;
+            renderBank();
+          }
+        } else if (action === 'grade') {
+          const val = Number(btn.dataset.val);
+          if (examState[qid]) {
+            examState[qid].grade = val;
+            if (val === 10) {
+              saved.known[qid] = true;
+              delete saved.hard[qid];
+            } else if (val === 0) {
+              saved.hard[qid] = true;
+              delete saved.known[qid];
+            }
+            persist();
+            renderExam();
+          }
+        } else if (action === 'mark-known') {
+          if (saved.known[qid]) delete saved.known[qid];
+          else { saved.known[qid] = true; delete saved.hard[qid]; }
+          persist();
+          renderBank();
+        } else if (action === 'mark-hard') {
+          if (saved.hard[qid]) delete saved.hard[qid];
+          else { saved.hard[qid] = true; delete saved.known[qid]; }
+          persist();
+          renderBank();
+        }
+      });
+
+      // ==================== TAB 3: HIZLI KARTLAR ====================
+      let cardPhaseFilter = 'all';
+      let cardPdfFilter = 'all';
+      let cardDeck = DATA.CARDS.slice();
+      let cardIdx = 0;
+      let cardFlipped = false;
+
+      function getFilteredCards() {
+        return cardDeck.filter(c => {
+          if (cardPhaseFilter !== 'all' && c.phase !== cardPhaseFilter) return false;
+          if (cardPdfFilter !== 'all' && c.pdf !== cardPdfFilter) return false;
+          return true;
+        });
+      }
+
+      function renderCard() {
+        const deck = getFilteredCards();
+        const cardEl = document.getElementById('flashcard');
+        if (!deck.length) {
+          document.getElementById('cardCounter').textContent = '0 kart';
+          document.getElementById('flashMeta').innerHTML = '';
+          document.getElementById('flashBody').textContent = 'Bu filtrede kart bulunamadı.';
+          return;
+        }
+        if (cardIdx >= deck.length) cardIdx = 0;
+        if (cardIdx < 0) cardIdx = deck.length - 1;
+        const c = deck[cardIdx];
+        const pdf = pdfMap[c.pdf];
+
+        document.getElementById('cardCounter').textContent = `Kart ${cardIdx + 1} / ${deck.length}`;
+        cardEl.classList.toggle('flipped', cardFlipped);
+        document.getElementById('flashMeta').innerHTML = `
+          ${c.phase === 'final' ? '<span class="badge badge-final">🔥 Vize Sonrası</span>' : '<span class="badge badge-vize">📘 Vize</span>'}
+          <span class="badge badge-tag">${escHtml(pdf ? pdf.short : c.pdf)}</span>
+        `;
+        document.getElementById('flashBody').textContent = cardFlipped ? c.a : c.q;
+        document.getElementById('flashSideLabel').textContent = cardFlipped
+          ? '✅ CEVAP — Soruya dönmek için tıkla'
+          : '❓ SORU — Cevabı görmek için tıkla';
+      }
+
+      document.querySelectorAll('#cardPhaseFilters .chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cardPhaseFilter = btn.dataset.cardFilter;
+          cardIdx = 0; cardFlipped = false;
+          document.querySelectorAll('#cardPhaseFilters .chip').forEach(b => b.classList.toggle('active', b === btn));
+          renderCard();
+        });
+      });
+
+      buildPdfChips('cardPdfFilters', pdfId => {
+        cardPdfFilter = pdfId;
+        cardIdx = 0; cardFlipped = false;
+        document.querySelectorAll('#cardPdfFilters .chip').forEach(b => b.classList.toggle('active', b.dataset.pdf === pdfId));
+        renderCard();
+      });
+
+      function flipCard() { cardFlipped = !cardFlipped; renderCard(); }
+      function nextCard() { cardIdx++; cardFlipped = false; renderCard(); }
+      function prevCard() { cardIdx--; cardFlipped = false; renderCard(); }
+
+      document.getElementById('flashcard').addEventListener('click', flipCard);
+      document.getElementById('btnCardFlip').addEventListener('click', flipCard);
+      document.getElementById('btnCardNext').addEventListener('click', nextCard);
+      document.getElementById('btnCardPrev').addEventListener('click', prevCard);
+      document.getElementById('btnCardShuffle').addEventListener('click', () => {
+        cardDeck = shuffle(cardDeck);
+        cardIdx = 0; cardFlipped = false;
+        renderCard();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (activeTab !== 'cards') return;
+        if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+        if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+        else if (e.code === 'ArrowRight') { e.preventDefault(); nextCard(); }
+        else if (e.code === 'ArrowLeft') { e.preventDefault(); prevCard(); }
+      });
+
+      // ==================== TAB 4: 9 PDF KONU ÖZETİ ====================
+      let sumPhaseFilter = 'all';
+      let sumPdfFilter = 'all';
+
+      function renderCheatsheet() {
+        const grid = document.getElementById('cheatGrid');
+        grid.innerHTML = DATA.CHEATSHEET.map(item => `
+          <div class="cheat-tile">
+            <div class="cheat-label">${escHtml(item.label)}</div>
+            <div class="cheat-val">${escHtml(item.value)}</div>
+            <div class="cheat-note">${escHtml(item.note)}</div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('btnToggleCheat').addEventListener('click', () => {
+        document.getElementById('cheatGrid').classList.toggle('hidden');
+      });
+
+      function renderSummaries() {
+        const list = DATA.SUMMARIES.filter(s => {
+          if (sumPhaseFilter !== 'all' && s.phase !== sumPhaseFilter) return false;
+          if (sumPdfFilter !== 'all' && s.pdf !== sumPdfFilter) return false;
+          return true;
+        });
+
+        const grid = document.getElementById('summaryGrid');
+        grid.innerHTML = list.map(s => {
+          const qCount = DATA.QUESTIONS.filter(q => q.pdf === s.pdf).length;
+          const fHtml = (s.formulas || []).map(f => `<span class="formula-pill">${escHtml(f)}</span>`).join('');
+          const secHtml = s.sections.map(sec => `
+            <div class="sum-sec">
+              <h4>${escHtml(sec.heading)}</h4>
+              <ul>${sec.bullets.map(b => `<li>${escHtml(b)}</li>`).join('')}</ul>
+            </div>
+          `).join('');
+          const hitsHtml = (s.examHits || []).map(h => `<li>${escHtml(h)}</li>`).join('');
+
+          return `
+            <article class="sum-card phase-${s.phase}">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+                <span class="badge ${s.phase === 'final' ? 'badge-final' : 'badge-vize'}">${escHtml(s.badge)}</span>
+                <span style="font-size:0.78rem;color:var(--muted)">${qCount} klasik soru mevcut</span>
+              </div>
+              <h3 class="sum-title">${escHtml(s.title)}</h3>
+              <p class="sum-lead">${escHtml(s.lead)}</p>
+              ${fHtml ? `<div class="formula-strip">${fHtml}</div>` : ''}
+              ${secHtml}
+              <div class="hits-box">
+                <h5>🎯 Hocanın Sorabileceği Klasik Başlıklar</h5>
+                <ul>${hitsHtml}</ul>
+                <button class="btn btn-primary" data-jump-pdf="${s.pdf}">📝 Bu PDF'in ${qCount} Klasik Sorusunu Çöz →</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-jump-pdf]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            bankPhaseFilter = 'all';
+            bankPdfFilter = btn.dataset.jumpPdf;
+            bankSearchTerm = '';
+            document.getElementById('bankSearch').value = '';
+            bankIdx = 0;
+            syncBankFilterUI();
+            renderBank();
+            switchTab('bank');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      document.querySelectorAll('#sumPhaseFilters .chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sumPhaseFilter = btn.dataset.sumFilter;
+          sumPdfFilter = 'all';
+          document.querySelectorAll('#sumPhaseFilters .chip').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#sumPdfFilters .chip').forEach(b => b.classList.toggle('active', b.dataset.pdf === 'all'));
+          renderSummaries();
+        });
+      });
+
+      buildPdfChips('sumPdfFilters', pdfId => {
+        sumPdfFilter = pdfId;
+        if (pdfId !== 'all') {
+          sumPhaseFilter = 'all';
+          document.querySelectorAll('#sumPhaseFilters .chip').forEach(b => b.classList.toggle('active', b.dataset.sumFilter === 'all'));
+        }
+        document.querySelectorAll('#sumPdfFilters .chip').forEach(b => b.classList.toggle('active', b.dataset.pdf === pdfId));
+        renderSummaries();
+      });
+
+      // ==================== INIT ====================
+      updateTopStats();
+      buildExam();
+      renderBank();
+      renderCard();
+      renderCheatsheet();
+      renderSummaries();
+    })();
+  </script>
+</body>
+</html>
